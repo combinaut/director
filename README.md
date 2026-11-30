@@ -139,17 +139,17 @@ Alias resolution is now case insensitive. All incoming paths are downcased befor
 
 Release Please opens or updates a release PR when release-worthy changes merge to `master`. Merging the release PR tags the version and publishes `combinaut_director` to [GitHub Packages](https://rubygems.pkg.github.com/combinaut).
 
-Squash-merge PRs using the PR title as the commit subject. Use Conventional Commits to select the release bump.
+Squash-merge PRs using the PR title as the commit subject. If the PR description includes a `BREAKING CHANGE:` footer, copy it into the squash commit message when merging.
 
-| PR title starts with | Release |
+| Commit subject or footer | Release |
 | --- | --- |
 | `fix:`, `perf:`, `revert:` | Patch (1.1.0 → 1.1.1) |
-| `feat:` | Minor (1.1.0 → 1.2.0) |
-| Any type with `!` (for example, `refactor!:`) or a `BREAKING CHANGE:` footer | Major (1.1.0 → 2.0.0) |
+| `feat:`, `feature:` | Minor (1.1.0 → 1.2.0) |
+| Any PR title type with `!` (for example, `feat!:`) or a `BREAKING CHANGE:` footer in the squash commit message | Major (1.1.0 → 2.0.0) |
 | `chore:`, `docs:`, `ci:`, `test:`, `refactor:`, `style:`, `build:` | No release on their own |
 | Other non-breaking types | No release |
 
-If publishing fails, run **CI/CD** manually in **Actions → Run workflow** with the release tag.
+If publishing fails and the package version is missing, run **CI/CD** from `master` in **Actions → Run workflow** with the exact existing release tag.
 
 Installing the gem requires a GitHub personal access token (classic) with `read:packages`, even for a public package. [GitHub’s RubyGems registry documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-rubygems-registry#authenticating-to-github-packages)
 
