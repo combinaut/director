@@ -13,6 +13,11 @@ Gem::Specification.new do |s|
   s.summary     = "Rack Middleware that handles directs incoming requests to their aliased path targets"
   s.description = "Rack Middleware that handles directs incoming requests to their aliased path targets"
 
+  s.metadata = {
+    "allowed_push_host" => "https://rubygems.pkg.github.com/combinaut",
+    "github_repo" => "ssh://github.com/combinaut/director"
+  }
+
   s.files = Dir["{app}/**/*"] + Dir["{lib}/**/*"] + ["MIT-LICENSE", "README.md"]
 
   s.add_dependency "rails", ">= 4.2"

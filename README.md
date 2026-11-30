@@ -3,6 +3,18 @@
 Director is a Rack Middleware gem that directs incoming requests to their aliased target paths based on a customizable
 alias list stored in the database. It has two basic handlers, but can be extended with your own.
 
+## Installation
+
+Add this to your Gemfile.
+
+```ruby
+source "https://rubygems.pkg.github.com/combinaut" do
+  gem "combinaut_director"
+end
+```
+
+Installing the gem requires a GitHub personal access token (classic) with `read:packages`, even for a public package. [GitHub’s RubyGems registry documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-rubygems-registry#authenticating-to-github-packages)
+
 ## Usage
 
 ### Proxy
@@ -134,6 +146,22 @@ Director::Middleware.handled_request?(request) # => Boolean indicating whether o
 ### 1.1.x to 1.2.0
 
 Alias resolution is now case insensitive. All incoming paths are downcased before saving or resolving. If you have existing aliases, you should call `#save` on each one to trigger the path sanitizer which will downcase the saved paths so the the downcased paths coming in to the `#resolve` method.
+
+## Releasing
+
+Release Please opens or updates a release PR when release-worthy changes merge to `master`. Merging the release PR tags the version and publishes `combinaut_director` to [GitHub Packages](https://rubygems.pkg.github.com/combinaut).
+
+Squash-merge PRs using the PR title as the commit subject. If the PR description includes a `BREAKING CHANGE:` footer, copy it into the squash commit message when merging.
+
+| Commit subject or footer | Release |
+| --- | --- |
+| `fix:`, `perf:`, `revert:` | Patch (1.1.0 → 1.1.1) |
+| `feat:`, `feature:` | Minor (1.1.0 → 1.2.0) |
+| A type with `!` (e.g. `feat!:`) or a `BREAKING CHANGE:` footer in the squash commit message. Check the commit title and message in the merge dialog: for a one-commit PR GitHub may use the commit title, not the PR title | major |
+| `chore:`, `docs:`, `ci:`, `test:`, `refactor:`, `style:`, `build:` | No release on their own |
+| Other non-breaking types | No release |
+
+If publishing fails and the package version is missing, run **CI/CD** from `master` in **Actions → Run workflow** with the exact existing release tag.
 
 ## Footnotes
 <span id="footnote_1">1.</span> By default, Director only handles GET and HEAD requests because the `redirect` handler cannot tell the browser to redirect a POST. The `proxy` handler could internally redirect a POST to an aliased target path, but this dichotomy adds too much complexity for it to be enabled out of the box. The constraints configuration gives you full control over which requests are handled by Director in your application. [↩](#footnote_ref_1)
