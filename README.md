@@ -145,7 +145,7 @@ Squash-merge PRs using the PR title as the commit subject. Use Conventional Comm
 | --- | --- |
 | `fix:`, `perf:`, `revert:` | Patch (1.1.0 → 1.1.1) |
 | `feat:` or `feature:` | Minor (1.1.0 → 1.2.0) |
-| `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer | Major (1.1.0 → 2.0.0). Below 1.0, a minor bump requires `bump-minor-pre-major`. |
+| `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer | Major (1.1.0 → 2.0.0) |
 | `chore:`, `docs:`, `ci:`, `test:`, `refactor:` | No release on its own |
 | Unrecognized titles without a release directive | Omitted from the changelog. No release. |
 
