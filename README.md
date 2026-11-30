@@ -144,12 +144,14 @@ Squash-merge PRs using the PR title as the commit subject. Use Conventional Comm
 | PR title starts with | Release |
 | --- | --- |
 | `fix:`, `perf:`, `revert:` | Patch (1.1.0 → 1.1.1) |
-| `feat:` or `feature:` | Minor (1.1.0 → 1.2.0) |
-| `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer | Major (1.1.0 → 2.0.0) |
-| `chore:`, `docs:`, `ci:`, `test:`, `refactor:` | No release on its own |
-| Unrecognized titles without a release directive | Omitted from the changelog. No release. |
+| `feat:` | Minor (1.1.0 → 1.2.0) |
+| Any type with `!` (for example, `refactor!:`) or a `BREAKING CHANGE:` footer | Major (1.1.0 → 2.0.0) |
+| `chore:`, `docs:`, `ci:`, `test:`, `refactor:`, `style:`, `build:` | No release on their own |
+| Other non-breaking types | No release |
 
 If publishing fails, run **CI/CD** manually in **Actions → Run workflow** with the release tag.
+
+Installing the gem requires a GitHub personal access token (classic) with `read:packages`, even for a public package. [GitHub’s RubyGems registry documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-rubygems-registry#authenticating-to-github-packages)
 
 ## Footnotes
 <span id="footnote_1">1.</span> By default, Director only handles GET and HEAD requests because the `redirect` handler cannot tell the browser to redirect a POST. The `proxy` handler could internally redirect a POST to an aliased target path, but this dichotomy adds too much complexity for it to be enabled out of the box. The constraints configuration gives you full control over which requests are handled by Director in your application. [↩](#footnote_ref_1)
