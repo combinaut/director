@@ -13,7 +13,3 @@ gemspec
 
 gem 'pry'
 gem 'pry-byebug'
-
-group :development do
-  gem 'ostruct', require: false
-end
