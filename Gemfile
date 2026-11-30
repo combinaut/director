@@ -1,4 +1,4 @@
-source "http://rubygems.org"
+source "https://rubygems.org"
 
 # Declare your gem's dependencies in director.gemspec.
 # Bundler will treat runtime dependencies like base dependencies, and
@@ -18,3 +18,7 @@ gemspec
 
 gem 'pry'
 gem 'pry-byebug'
+
+group :development do
+  gem 'ostruct', require: false
+end
