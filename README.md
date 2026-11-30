@@ -3,6 +3,18 @@
 Director is a Rack Middleware gem that directs incoming requests to their aliased target paths based on a customizable
 alias list stored in the database. It has two basic handlers, but can be extended with your own.
 
+## Installation
+
+Add this to your Gemfile.
+
+```ruby
+source "https://rubygems.pkg.github.com/combinaut" do
+  gem "combinaut_director"
+end
+```
+
+Installing the gem requires a GitHub personal access token (classic) with `read:packages`, even for a public package. [GitHub’s RubyGems registry documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-rubygems-registry#authenticating-to-github-packages)
+
 ## Usage
 
 ### Proxy
@@ -150,8 +162,6 @@ Squash-merge PRs using the PR title as the commit subject. If the PR description
 | Other non-breaking types | No release |
 
 If publishing fails and the package version is missing, run **CI/CD** from `master` in **Actions → Run workflow** with the exact existing release tag.
-
-Installing the gem requires a GitHub personal access token (classic) with `read:packages`, even for a public package. [GitHub’s RubyGems registry documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-rubygems-registry#authenticating-to-github-packages)
 
 ## Footnotes
 <span id="footnote_1">1.</span> By default, Director only handles GET and HEAD requests because the `redirect` handler cannot tell the browser to redirect a POST. The `proxy` handler could internally redirect a POST to an aliased target path, but this dichotomy adds too much complexity for it to be enabled out of the box. The constraints configuration gives you full control over which requests are handled by Director in your application. [↩](#footnote_ref_1)
