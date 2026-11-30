@@ -135,5 +135,21 @@ Director::Middleware.handled_request?(request) # => Boolean indicating whether o
 
 Alias resolution is now case insensitive. All incoming paths are downcased before saving or resolving. If you have existing aliases, you should call `#save` on each one to trigger the path sanitizer which will downcase the saved paths so the the downcased paths coming in to the `#resolve` method.
 
+## Releasing
+
+Release Please opens or updates a release PR when release-worthy changes merge to `master`. Merging the release PR tags the version and publishes `combinaut_director` to [GitHub Packages](https://rubygems.pkg.github.com/combinaut).
+
+Squash-merge PRs using the PR title as the commit subject. Use Conventional Commits to select the release bump.
+
+| PR title starts with | Release |
+| --- | --- |
+| `fix:`, `perf:`, `revert:` | Patch (1.1.0 → 1.1.1) |
+| `feat:` or `feature:` | Minor (1.1.0 → 1.2.0) |
+| `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer | Major (1.1.0 → 2.0.0). Below 1.0, a minor bump requires `bump-minor-pre-major`. |
+| `chore:`, `docs:`, `ci:`, `test:`, `refactor:` | No release on its own |
+| Unrecognized titles without a release directive | Omitted from the changelog. No release. |
+
+If publishing fails, run **CI/CD** manually in **Actions → Run workflow** with the release tag.
+
 ## Footnotes
 <span id="footnote_1">1.</span> By default, Director only handles GET and HEAD requests because the `redirect` handler cannot tell the browser to redirect a POST. The `proxy` handler could internally redirect a POST to an aliased target path, but this dichotomy adds too much complexity for it to be enabled out of the box. The constraints configuration gives you full control over which requests are handled by Director in your application. [↩](#footnote_ref_1)
