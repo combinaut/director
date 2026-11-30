@@ -145,7 +145,7 @@ Squash-merge PRs using the PR title as the commit subject. If the PR description
 | --- | --- |
 | `fix:`, `perf:`, `revert:` | Patch (1.1.0 → 1.1.1) |
 | `feat:`, `feature:` | Minor (1.1.0 → 1.2.0) |
-| Any PR title type with `!` (for example, `feat!:`) or a `BREAKING CHANGE:` footer in the squash commit message | Major (1.1.0 → 2.0.0) |
+| A type with `!` (e.g. `feat!:`) or a `BREAKING CHANGE:` footer in the squash commit message. Check the commit title and message in the merge dialog: for a one-commit PR GitHub may use the commit title, not the PR title | major |
 | `chore:`, `docs:`, `ci:`, `test:`, `refactor:`, `style:`, `build:` | No release on their own |
 | Other non-breaking types | No release |
 
